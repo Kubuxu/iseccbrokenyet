@@ -1,0 +1,9 @@
+{
+  "name": "iseccbrokenyet",
+  "compatibility_date": "2026-12-05",
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "iseccbrokenyet.com", "custom_domain": true }]
+}

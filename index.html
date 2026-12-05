@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101210">
+  <title>Is ECC broken yet?</title>
+  <meta name="description" content="{{socialDescription}}">
+  <link rel="canonical" href="https://iseccbrokenyet.com/">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iseccbrokenyet.com/">
+  <meta property="og:title" content="Is ECC broken yet? {{verdict}}">
+  <meta property="og:description" content="{{socialDescription}}">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/style.css">
+  {{clockScript}}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="/"><span aria-hidden="true">●</span> iseccbrokenyet.com</a>
+    <nav aria-label="Main">
+      <a href="#claims">Claims</a>
+      <a href="#archive">Archive</a>
+      <a href="#progress">Progress</a>
+      <a href="#curves">Curves</a>
+      <a href="#standard">What counts</a>
+      <a href="https://github.com/Kubuxu/iseccbrokenyet">Contribute on GitHub</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <div class="status-board">
+      <section class="hero" aria-labelledby="question">
+        <p class="kicker">Elliptic curve cryptography</p>
+        <h1 id="question">Is ECC broken yet?</h1>
+        <p class="verdict {{verdictClass}}">{{verdict}}</p>
+        <p class="summary">{{description}}</p>
+        {{findingAlert}}
+        <p class="episode-link"><a href="#claim-episode">The November–December 2026 claims and responses</a></p>
+      </section>
+      {{clocks}}
+    </div>
+    <section class="section" id="claims" aria-labelledby="claims-title">
+      <h2 id="claims-title">Claims and responses</h2>
+      <div class="section-body">
+        <h3 id="claim-episode">From November 2026</h3>
+        <p class="intro">By November 25, “ECC has been broken” was circulating. On December 3, Justin Drake urged large custodians to move funds, and Chrome set a deadline for P-256 certificate authorities. <a href="#archive">The practical-break claim followed on December 4.</a></p>
+        {{claims}}
+        {{claimsBackground}}
+      </div>
+    </section>
+    <section class="section" id="archive" aria-labelledby="archive-title">
+      <h2 id="archive-title">Obituary archive</h2>
+      <div class="section-body">
+        <p class="intro">Claims that a practical attack already worked, with the original wording and what followed.</p>
+        {{archive}}
+        <p>We archive dated, attributable claims of a practical break when the evidence falls short. Reposts, rumors, forecasts and migration advice go in <a href="#claims">Claims and responses</a> when they add something to the record.</p>
+      </div>
+    </section>
+    <section class="section" id="progress" aria-labelledby="progress-title">
+      <h2 id="progress-title">Cryptanalytic progress</h2>
+      <div class="section-body">
+        <p class="intro">The elliptic-curve discrete logarithm problem (ECDLP) asks for the secret scalar that turns a known base point into a public point. A generic classical attack takes roughly 2<sup>128</sup> group operations on a subgroup of order 2<sup>256</sup>. That estimate leaves room for shortcuts that use a curve’s structure.</p>
+        {{progress}}
+        <p>Traffic recorded today could be decrypted later if its key exchange relies on ECC alone and a quantum computer can run Shor’s algorithm at the deployed key size.</p>
+      </div>
+    </section>
+    <section class="section section-wide" id="curves" aria-labelledby="curves-title">
+      <h2 id="curves-title">Curve status</h2>
+      {{curves}}
+    </section>
+    <section class="section standard" id="standard" aria-labelledby="standard-title">
+      <h2 id="standard-title">What counts as a break?</h2>
+      <div class="section-body">
+        <p class="intro">A practical break defeats a security guarantee of a deployed curve or scheme at a cost a real attacker can afford. The result has to hold at the key sizes in use.</p>
+        <ul>
+          <li><strong>Key recovery.</strong> Recover the private scalar for an ordinary P-256 key from its public key.</li>
+          <li><strong>Signature forgery.</strong> Produce a valid Ed25519 signature on a fresh message under someone else’s public key, without their signing key.</li>
+          <li><strong>Key agreement.</strong> Compute the shared secret of an ordinary X25519 exchange from information available to an eavesdropper.</li>
+        </ul>
+        <h3>Evidence we look for</h3>
+        <p>Name the curve, scheme and deployment conditions. Show how often the attack succeeds on fresh, representative inputs, then account for the hardware, runtime, memory, precomputation and any special access. For quantum attacks, include the logical qubit count, the physical hardware and error-correction assumptions. A well-funded attacker counts if it can obtain the resources. An independent team should reproduce the result or be able to check both the attack and its cost at the deployed size.</p>
+        <h3>When only some keys or uses are affected</h3>
+        <p>A feasible attack on a subset of normally generated keys, for example, still matters to anyone holding one of those keys. Once verified, it gets a homepage callout and a <a href="#curves">Curve status</a> entry naming who is affected and under what conditions.</p>
+        <p>A verified shortcut that lowers the cost at deployed parameters while the attack remains out of reach goes in <a href="#progress">Cryptanalytic progress</a>, with the old and new cost where known.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a href="/">iseccbrokenyet.com</a> <span>Last reviewed: {{reviewed}} UTC</span></footer>
+</body>
+</html>

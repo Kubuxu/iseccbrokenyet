@@ -1,0 +1,173 @@
+{
+  "reviewed": "2026-12-05",
+  "obituaries": [
+    {
+      "id": "p256-practical-break",
+      "date": "2026-12-04",
+      "title": "“P-256 CURVE HAS PRACTICAL BREAK, SOURCES”",
+      "author": "Martin Shkreli · X",
+      "claim": "Shkreli said P-256 had a practical break, citing unnamed sources.",
+      "label": "Unsupported claim",
+      "outcome": "Shkreli gave no method, runtime or demonstration. In a follow-up he separated the curve claim from his P=BQP claim. Mark Chen denied the latter; he didn't address P-256. Neither lab named a curve in their December 5 statement.",
+      "sources": [["Shkreli’s post", "https://x.com/MartinShkreli/status/2128943255794630676"], ["Shkreli’s follow-up", "https://x.com/MartinShkreli/status/2129000967035376095"], ["Mark Chen on P=BQP", "https://x.com/markchen90/status/2129032404861907422"], ["Statement from the two labs", "https://www.anthropic.com/news/joint-statement-cryptography"]]
+    }
+  ],
+  "claims": [
+    {
+      "date": "2016-03-31",
+      "label": "April Fools’ post",
+      "title": "The 24th-root hoax",
+      "detail": "Steven Galbraith signed the post April 1 in New Zealand. He claimed a shortcut against all elliptic curves and recommended raising 256-bit keys to 3,072 bits. Some readers on Hacker News and r/crypto fell for it; others spotted the joke. Galbraith confirmed the hoax less than 23 hours after posting.",
+      "sources": [["Original post", "https://ellipticnews.wordpress.com/2016/03/31/ecdlp-can-be-solved-in-24-th-root-time/"], ["Galbraith’s follow-up", "https://ellipticnews.wordpress.com/2016/04/01/ecdlp-is-not-broken-in-24-th-root-time/"], ["Hacker News thread", "https://news.ycombinator.com/item?id=11403150"], ["r/crypto thread", "https://www.reddit.com/r/crypto/comments/4csvhs/ecdlp_can_be_solved_in_24th_root_time/"]]
+    },
+    {
+      "date": "2026-10-07",
+      "label": "Forecast",
+      "title": "Justin Drake proposes “bunker mode”",
+      "detail": "Drake said a classical ECDSA break might arrive within months in a worst-case scenario. He urged large holders to plan a move to addresses that hide the public key until a spend, and told them not to rush. CoinDesk covered the warning; Vitalik Buterin cautioned against scrambling to move funds, and Yehuda Lindell said he saw no evidence of a break.",
+      "sources": [["Drake’s post", "https://x.com/drakefjustin/status/2107837081313505768"], ["CoinDesk coverage", "https://www.coindesk.com/tech/2026/10/08/bitcoin-and-ether-holders-urged-to-prepare-bunker-mode-against-possible-ai-attacks"], ["Buterin’s response", "https://x.com/VitalikButerin/status/2107976296320106851"], ["Lindell’s response", "https://x.com/LindellYehuda/status/2107999859219587309"]]
+    },
+    {
+      "date": "2026-11-23",
+      "label": "Migration plan",
+      "title": "Ethereum Foundation calls for hash-based signatures",
+      "detail": "The Foundation proposed replacing the elliptic-curve signatures used by validators and wallets. It called the work its top priority, described an early test network and gave 2029 as its internal deadline. It did not report an attack.",
+      "sources": [["Ethereum Foundation roadmap", "https://blog.ethereum.org/2026/11/23/pqai-0"]]
+    },
+    {
+      "date": "2026-11-25",
+      "label": "Rumor",
+      "title": "“ECC has been broken” circulates before Thanksgiving",
+      "detail": "Ledger CTO Charles Guillemet quoted “ECC has been broken” as one of three rumors he'd heard. He doubted a complete break. Solid Intel repeated the rumor, and Scott Aaronson said he expected cryptography results from AI labs but couldn't say what they were. None named the original claimant or showed an attack.",
+      "sources": [["Guillemet’s post", "https://x.com/P3b7_/status/2125633815519354949"], ["Solid Intel roundup", "https://x.com/solidintel_x/status/2125667764530450693"], ["Aaronson’s post", "https://scottaaronson.blog/?p=10379"]]
+    },
+    {
+      "date": "2026-11-27",
+      "label": "Preprint coverage",
+      "title": "Bitcoin News runs an ECC “breakthrough” headline",
+      "detail": "Bitcoin News covered Zhejiang University’s preprint on deterministic discrete logs and said Bitcoin’s 256-bit curve was unaffected in practice. The preprint describes how the runtime grows with key size; it gives no runtime for a Bitcoin key.",
+      "sources": [["Bitcoin News post", "https://x.com/BitcoinNewsCom/status/2126401925302088161"], ["IACR ePrint 2026/3020", "https://eprint.iacr.org/2026/3020"]]
+    },
+    {
+      "date": "2026-11-30",
+      "label": "Papers and correction",
+      "title": "Anthropic’s November papers target lattices",
+      "detail": "Profero initially guessed that the result concerned ECC. Anthropic published four papers about lattice cryptography on November 30. The review group found the quantum attack cost at deployed ML-KEM and ML-DSA parameters was far higher than for existing attacks. Profero retracted its ECC guess on December 1.",
+      "sources": [["Anthropic’s papers", "https://github.com/anthropics/formal-math/tree/main/lattices"], ["CIRG assessment", "https://cirg.org/statements/1/"], ["Profero’s original note and retraction", "https://profero.io/blog/ecc-breakthrough-rumors/"]]
+    },
+    {
+      "date": "2026-12-02",
+      "label": "Government advisory",
+      "title": "US agencies ask operators to move faster",
+      "detail": "The NSA urged operators of national security systems to accelerate post-quantum migration after AI companies reported weaknesses. The agencies said the advances “do not present an immediate and widespread threat.” That leaves open the possibility of an immediate threat to a narrow set of targets, which Mozilla later treated as a planning assumption. The agencies named no broken curve.",
+      "sources": [["NSA advisory", "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"], ["Joint government statement", "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"], ["Mozilla’s planning assumptions", "https://blog.mozilla.org/en/mozilla/post-quantum-transition/"]]
+    },
+    {
+      "date": "2026-12-02",
+      "label": "Advisory interpretation",
+      "title": "Filippo Valsorda singles out P-256 and Curve25519",
+      "detail": "Valsorda read the NSA’s list of algorithms to inventory as a sign that P-256 and Curve25519 were “likely broken or significantly weaker than we thought.” The NSA didn't report a break of either curve.",
+      "sources": [["Valsorda’s analysis", "https://words.filippo.io/nsa-advisory/"], ["NSA technical advisory", "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"]]
+    },
+    {
+      "date": "2026-12-03",
+      "label": "Warning and follow-up",
+      "title": "Cloudflare CEO says to assume RSA and ECC are affected",
+      "detail": "Asked what was affected, Matthew Prince replied, “Assume anything that uses RSA or Elliptic Curve cryptography.” In a separate reply to a question about cracking RSA-2048, he wrote, “There are things worse than that.” That reply was later deleted; the RSA and ECC warning remained up. About three hours later, Prince said “we have time before any potential techniques are released” and urged readers to follow the NSA’s migration advice. He didn't identify a practical attack.",
+      "sources": [["Prince’s RSA and ECC reply", "https://x.com/eastdakota/status/2128333858798186982"], ["Report on the deleted reply", "https://gizmodo.com/cloudflare-ceo-sparks-massive-crypto-sell-off-with-encryption-warning-2000848670"], ["Prince’s follow-up", "https://x.com/eastdakota/status/2128381823898337691"]]
+    },
+    {
+      "date": "2026-12-03",
+      "label": "Rumor",
+      "title": "François Chollet says it’s “probably over” for Bitcoin",
+      "detail": "Chollet said he'd heard from several people that it was “probably over for BTC.” He didn't describe an attack on secp256k1, Bitcoin’s curve.",
+      "sources": [["Chollet’s post", "https://x.com/fchollet/status/2128435582850457855"], ["The Verge coverage", "https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors"]]
+    },
+    {
+      "date": "2026-12-03",
+      "label": "Unverified attack claim",
+      "title": "Drake tells large custodians to act within 8–12 weeks",
+      "detail": "Drake said AI had found a faster classical attack on elliptic-curve discrete logs. He named secp256k1, BLS12-381 and BN254. He said the runtime wasn't public and called his cost and security-loss estimates speculative. He recommended that large custodians move within 8–12 weeks and told holders below $10 million to sit tight. The Block and Unchained covered the post.",
+      "sources": [["Drake’s “war mode” post", "https://x.com/drakefjustin/status/2128545577956782355"], ["The Block coverage", "https://theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707"], ["Unchained coverage", "https://unchainedcrypto.com/justin-drake-says-ai-found-an-attack-on-bitcoins-curve-tells-binance-to-migrate-asap/"]]
+    },
+    {
+      "date": "2026-12-03",
+      "label": "Policy and custody changes",
+      "title": "Chrome sets a P-256 deadline; Nexo limits key exposure",
+      "detail": "Chrome intends to stop trusting ECDSA P-256 certificate authority keys on March 15, 2027. Mozilla plans to prefer P-384 for Firefox key exchange when hybrid post-quantum exchange isn't available. Nexo said it was already using Bitcoin addresses that hide public keys until spending; that changes its custody practices without changing Bitcoin’s signatures.",
+      "sources": [["Chrome announcement", "https://blog.google/security/keeping-https-connections-safe-in-chrome/"], ["Mozilla announcement", "https://blog.mozilla.org/en/mozilla/post-quantum-transition/"], ["Nexo announcement", "https://nexo.com/eea/blog/nexo-in-the-post-quantum-era"]]
+    },
+    {
+      "date": "2026-12-03",
+      "label": "Secondhand P-256 claim",
+      "title": "Schneier reports what a source told him about P-256",
+      "detail": "Bruce Schneier wrote that an unnamed source told him P-256 “was broken.” He said he didn't know the details and cautioned that cryptographers use “broken” for a weakening that may leave deployed systems out of reach.",
+      "sources": [["Schneier’s post and update", "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html"]]
+    },
+    {
+      "date": "2026-12-03",
+      "label": "Bitcoin development response",
+      "title": "Nine Bitcoin developers set a January deadline for proposals",
+      "detail": "The developers said they'd draft post-quantum signature proposals by the end of January 2027 and knew of no concrete attack. The Bitcoin Security Consortium separately said no published result demonstrated a practical attack on secp256k1.",
+      "sources": [["Developers’ joint statement", "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166"], ["Consortium statement", "https://x.com/BTCconsortium/status/2128559616460194182"]]
+    },
+    {
+      "date": "2026-12-04",
+      "label": "P-256 analysis",
+      "title": "Bitsight reviews the P-256 warnings",
+      "detail": "Bitsight compared the NSA advisory, Schneier’s post and the browser changes. It noted that the NSA’s P-384 preference for national security systems went back to 2016, and that no source in its review demonstrated a practical P-256 break.",
+      "sources": [["João Cruz’s Bitsight analysis", "https://www.bitsight.com/blog/is-nist-p-256-elliptic-curve-broken"]]
+    },
+    {
+      "date": "2026-12-05",
+      "label": "Statement from the labs",
+      "title": "Anthropic and OpenAI confirm weaknesses without naming an algorithm",
+      "detail": "The labs said they independently found mathematical weaknesses and reported them to the US government. They said the findings were separate from Anthropic’s November lattice papers and didn't affect NIST’s post-quantum standards. They named no curve, method or attack cost.",
+      "sources": [["Joint statement from Anthropic and OpenAI", "https://www.anthropic.com/news/joint-statement-cryptography"]]
+    }
+  ],
+  "progress": [
+    {
+      "date": "2026-11",
+      "label": "Classical theory · conditional",
+      "title": "Deterministic subexponential discrete logs",
+      "detail": "Liu, Zhang and Ren give a deterministic running-time bound for prime-order curves over prime fields, assuming OpenAI’s Boolean tensor contraction construction. They don't estimate the runtime for a 256-bit curve.",
+      "sources": [["IACR preprint 2026/3020", "https://eprint.iacr.org/2026/3020"], ["Related randomized result", "https://github.com/bochum-crypto/subexponential-ecdl"]]
+    },
+    {
+      "date": "2026-04-24",
+      "label": "Disputed experiment",
+      "title": "Q-Day Prize for a 15-bit instance",
+      "detail": "Project Eleven paid a one-bitcoin prize for a 15-bit experiment on public quantum hardware. Craig Gidney pointed to a test that replaced the quantum output with random data and got indistinguishable results. The prize doesn't show that the quantum hardware helped solve the instance.",
+      "sources": [["Prize announcement", "https://www.projecteleven.com/blog/project-eleven-awards-1-btc-q-day-prize-for-largest-quantum-attack-on-elliptic-curve-cryptography-to-date"], ["Gidney’s analysis", "https://algassert.com/post/2601"]]
+    },
+    {
+      "date": "2026-03-31",
+      "label": "Quantum resource estimate",
+      "title": "Google estimates the cost of a 256-bit ECDLP attack",
+      "detail": "Google modeled two circuits: one below 1,200 logical qubits and 90 million Toffoli gates, another below 1,450 logical qubits and 70 million gates. Under Google's assumptions, superconducting hardware with fewer than 500,000 physical qubits could run the attack in minutes. The team didn't run either circuit at that scale.",
+      "sources": [["Google Quantum AI", "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/"], ["Research paper", "https://doi.org/10.1103/j3xf-bw18"]]
+    },
+    {
+      "date": "2014",
+      "label": "Classical record · binary field",
+      "title": "A discrete log on a 113-bit Koblitz curve",
+      "detail": "Erich Wenger and Paul Wolfger used an FPGA cluster to solve one instance on a Koblitz curve over a 113-bit binary field.",
+      "sources": [["IACR ePrint 2014/368", "https://eprint.iacr.org/2014/368"]]
+    },
+    {
+      "date": "2009",
+      "label": "Classical record · prime field",
+      "title": "A 112-bit discrete log on PlayStation 3s",
+      "detail": "Joppe Bos and colleagues set a prime-field record with Pollard’s rho running on a cluster of PlayStation 3 consoles.",
+      "sources": [["Team’s 2009 slides", "https://www.ens-lyon.fr/LIP/Arenaire/RAIM09/slides/kaihara.pdf"], ["Published paper", "https://doi.org/10.1504/IJACT.2012.045590"]]
+    }
+  ],
+  "curves": [
+    {"id":"secp256k1","name":"secp256k1","use":"Bitcoin ECDSA and Schnorr signatures.","finding":null,"sources":[["SEC 2","https://www.secg.org/sec2-v2.pdf"],["BIP 340","https://bips.dev/340/"]]},
+    {"id":"p256","name":"P-256","use":"Also called secp256r1. Used for ECDSA signatures and ECDH key agreement, including in TLS. Bitcoin uses secp256k1.","finding":null,"sources":[["NIST SP 800-186","https://csrc.nist.gov/pubs/sp/800/186/final"]]},
+    {"id":"curve25519","name":"Curve25519 / edwards25519","use":"X25519 establishes shared keys. Ed25519 signs messages. The schemes use different forms of the same underlying curve.","finding":null,"sources":[["RFC 7748","https://www.rfc-editor.org/rfc/rfc7748"],["RFC 8032","https://www.rfc-editor.org/rfc/rfc8032"]]},
+    {"id":"bls12-381","name":"BLS12-381","use":"Ethereum uses this pairing-friendly curve for validator signatures. The field is 381 bits; the prime subgroup order is 255 bits. A security estimate also has to account for discrete logs in the pairing’s target group.","finding":null,"sources":[["RFC 9380 §8.8","https://www.rfc-editor.org/rfc/rfc9380.html#section-8.8"],["Ethereum consensus specs","https://ethereum.github.io/consensus-specs/specs/phase0/beacon-chain/"]]},
+    {"id":"p384-p521","name":"P-384 / P-521","use":"NIST curves for ECDSA and ECDH over 384-bit and 521-bit prime fields, respectively.","finding":null,"sources":[["NIST SP 800-186","https://csrc.nist.gov/pubs/sp/800/186/final"]]}
+  ]
+}
