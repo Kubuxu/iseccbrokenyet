@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-05",
+  "reviewed": "2026-12-09",
   "obituaries": [
     {
       "id": "p256-practical-break",
@@ -124,6 +124,13 @@
       "title": "Anthropic and OpenAI confirm weaknesses without naming an algorithm",
       "detail": "The labs said they independently found mathematical weaknesses and reported them to the US government. They said the findings were separate from Anthropic’s November lattice papers and didn't affect NIST’s post-quantum standards. They named no curve, method or attack cost.",
       "sources": [["Joint statement from Anthropic and OpenAI", "https://www.anthropic.com/news/joint-statement-cryptography"]]
+    },
+    {
+      "date": "2026-12-09",
+      "label": "News report · anonymous sources",
+      "title": "The New York Times reports the labs’ findings concern ECC",
+      "detail": "Citing five people with knowledge of a December 2 briefing at Anthropic’s headquarters, the Times reported that the weaknesses involve elliptic-curve cryptography. According to those people, an unreleased Anthropic model devised an attack in October, OpenAI found similar weaknesses soon after, and Anthropic’s researchers estimated that cracking ECC would cost hundreds of millions to billions of dollars. The report names no curve and describes no method, runtime or what the estimate covers. It also says the NSA asked both labs to limit further work to a small team coordinating with the agency.",
+      "sources": [["Dustin Volz and Kate Conger’s New York Times report", "https://www.nytimes.com/2026/12/09/us/anthropic-ai-encryption-internet-security.html"]]
     }
   ],
   "progress": [
