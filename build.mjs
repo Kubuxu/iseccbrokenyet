@@ -1,4 +1,12 @@
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+
+const readSource = (path) => readFile(new URL(`src/${path}`, import.meta.url), 'utf8');
+const [css, js] = await Promise.all(['style.css', 'clocks.mjs'].map(async (path) =>
+  (await readSource(path)).replace(/\r\n?/g, '\n')));
+const style = `<style>${css}</style>`;
+const clockScript = `<script type="module">${js}</script>`;
+const cspHash = (text) => `'sha256-${createHash('sha256').update(text).digest('base64')}'`;
 
 const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
 const monthFormat = new Intl.DateTimeFormat('en', { year: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -89,13 +97,14 @@ export function render(template, { reviewed, obituaries, claims, progress, curve
     ? `Verified practical break: ${breaks.map((curve) => curve.name).join(', ')}. See curve status for the affected schemes.`
     : scoped.length ? 'No verified general break of modern elliptic curve cryptography.' : noBreak;
   const fields = {
+    style,
     description: escape(description),
     socialDescription: escape(scoped.length ? `${description} ${scopedAttack}: ${scoped.map((curve) => curve.name).join(', ')}.` : description),
     findingAlert: scoped.length ? `<p class="has-break">${scopedAttack}: ${scoped.map((curve) => `<a href="#${anchor(curve.id)}">${requireText(curve.name)}</a>`).join(', ')}. See affected uses and prerequisites.</p>` : '',
     verdict: breaks.length ? 'IN PART.' : 'NO.',
     verdictClass: breaks.length ? 'has-break' : 'no-break',
     reviewed: reviewedDate,
-    clockScript: archive.length ? '<script type="module" src="/clocks.mjs"></script>' : '',
+    clockScript: archive.length ? clockScript : '',
     clocks: renderClocks(archive),
     archive: archive.length ? `<ol class="entries" role="list">${archive.map((entry) => `<li id="${anchor(entry.id)}">
       <div class="entry-meta">${publication(entry.date, true)}<span>${requireText(entry.label)}</span></div>
@@ -123,10 +132,15 @@ export function render(template, { reviewed, obituaries, claims, progress, curve
 }
 
 if (import.meta.main) {
-  const [template, data] = await Promise.all(['index.html', 'content.json'].map((path) => readFile(new URL(path, import.meta.url), 'utf8')));
-  const html = render(template, JSON.parse(data));
+  const [template, data, notFound, headers] = await Promise.all(
+    ['index.html', 'content.json', '404.html', '_headers'].map(readSource));
   const output = new URL('dist/', import.meta.url);
+  await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
   await cp(new URL('public/', import.meta.url), output, { recursive: true });
-  await writeFile(new URL('index.html', output), html);
+  await Promise.all(Object.entries({
+    'index.html': render(template, JSON.parse(data)),
+    '404.html': notFound.replace('{{style}}', () => style),
+    '_headers': headers.replace('{{styleHash}}', () => cspHash(css)).replace('{{scriptHash}}', () => cspHash(js)),
+  }).map(([path, text]) => writeFile(new URL(path, output), text)));
 }

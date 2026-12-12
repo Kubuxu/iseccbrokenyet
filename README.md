@@ -11,11 +11,11 @@ npm test
 npx wrangler dev
 ```
 
-`npm run build` writes the static site to `dist/`. Deploy with `npx wrangler deploy` from the Cloudflare account that hosts the domain.
+Site templates, content, CSS, JavaScript, and the `_headers` template live in `src/`. Files in `public/` are copied unchanged. `npm run build` recreates `dist/` with CSS and JavaScript embedded in the HTML. Deploy with `npx wrangler deploy` from the Cloudflare account that hosts the domain.
 
 ## Contribute
 
-Open a pull request against [`content.json`](content.json). Include the original source, author, publication date in UTC, exact claim, and any correction.
+Open a pull request against [`src/content.json`](src/content.json). Include the original source, author, publication date in UTC, exact claim, and any correction.
 
 - `claims`: rumors, unverified attacks, and responses.
 - `obituaries`: unsupported declarations that deployed ECC is already practically broken. Reposts don't count.

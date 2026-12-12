@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { render } from './build.mjs';
-import { elapsed } from './public/clocks.mjs';
+import { elapsed } from './src/clocks.mjs';
 
-const template = await readFile(new URL('index.html', import.meta.url), 'utf8');
+const template = await readFile(new URL('src/index.html', import.meta.url), 'utf8');
 const sources = [['Original publication', 'https://example.com/']];
 const obituary = (id, date) => ({ id, date, title: 'Claim headline', author: 'Publisher', claim: 'Practical break asserted.', label: 'Unsupported', outcome: 'No evidence supplied.', sources });
 const data = {
@@ -32,11 +32,11 @@ test('only qualifying obituaries determine both bounds, regardless of input orde
 
 test('a single obituary has one clock with Pause in its panel; an empty archive has none', () => {
   const empty = render(template, { ...data, obituaries: [] });
-  assert.doesNotMatch(empty, /role="timer"|class="clock-toggle"|src="\/clocks.mjs"/);
+  assert.doesNotMatch(empty, /role="timer"|class="clock-toggle"|<script\b/);
 
   const single = render(template, { ...data, obituaries: [data.obituaries[1]] });
   assert.deepEqual(clocks(single), [['later-claim', '2026-12-04']]);
-  assert.match(single, /src="\/clocks.mjs"/);
+  assert.match(single, /<script type="module">[\s\S]+?<\/script>/);
   const panel = single.match(/<section class="timekeepers"[\s\S]*?<\/section>/)?.[0];
   assert.match(panel, /Since the obituary[\s\S]*role="timer"[\s\S]*>Pause<\/button>/);
   assert.doesNotMatch(panel, /midnight|only obituary/i);
