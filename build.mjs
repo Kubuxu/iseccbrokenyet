@@ -77,7 +77,7 @@ export function render(template, { reviewed, obituaries, claims, progress, curve
   const timeline = (entries, direction) => `<ol class="entries" role="list">${entries.slice().sort((a, b) => direction * a.date.localeCompare(b.date)).map((entry) => `<li>
       <div class="entry-meta">${publication(entry.date)}<span>${requireText(entry.label)}</span></div>
       <h3>${requireText(entry.title)}</h3>
-      <p>${requireText(entry.detail)}</p>
+      <p>${requireText(entry.detail).replaceAll('\n\n', '</p><p>')}</p>
       ${links(entry.sources)}
     </li>`).join('')}</ol>`;
   const background = [];

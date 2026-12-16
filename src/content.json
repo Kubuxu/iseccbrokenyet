@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-09",
+  "reviewed": "2026-12-16",
   "obituaries": [
     {
       "id": "p256-practical-break",
@@ -134,6 +134,13 @@
     }
   ],
   "progress": [
+    {
+      "date": "2026-12-16",
+      "label": "Classical theory · preprint",
+      "title": "A better bound for elliptic-curve discrete logs",
+      "detail": "Kaiyi Zhang's preprint gives a subexponential bound on the time needed to solve the elliptic-curve discrete logarithm problem on a classical computer. The bound grows more slowly with field size than the cost of Pollard's rho, the standard generic attack. A Lean proof establishes that result for one algorithm.\n\nIn Freeman Slaughter's cost model, a proposed variant crosses below Pollard's rho by 16,384 bits. The estimated cost at that size is still about 2⁵⁴⁷³ steps: a galactic algorithm even where it wins. Neither the preprint nor the secp256k1 follow-up shows an advantage over rho at the 256-bit size used by Bitcoin.",
+      "sources": [["Preprint", "https://hexagonmath.org/2612.02490v1"], ["Lean proof", "https://github.com/kzoacn/math/releases/tag/ec-dlog-lean-v1"], ["Independent rebuild", "https://github.com/kzoacn/math/issues/2"], ["Slaughter's cost comparison", "https://x.com/IsomorphismThm/status/2133060658166202753/photo/1"], ["secp256k1 follow-up", "https://github.com/raullenchai/open-research/tree/main/secp256k1-lhalf"]]
+    },
     {
       "date": "2026-11",
       "label": "Classical theory · conditional",
